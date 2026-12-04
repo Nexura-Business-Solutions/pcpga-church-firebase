@@ -6,7 +6,7 @@
 - **Auth:** Firebase Auth (email/password)
 - **Database:** Firestore (asia-southeast1)
 - **Storage:** Firebase Storage (asia-southeast1)
-- **Server code:** 2 Cloud Functions (Node 20, asia-southeast1)
+- **Server code:** 2 Cloud Functions (Node 22, asia-southeast1)
 - **Hosting:** Firebase Hosting
 - **Payments:** Xendit
 
