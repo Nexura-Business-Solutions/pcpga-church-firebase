@@ -199,8 +199,8 @@ export function previewDonorReportPdf(opts = {}) {
         try {
             frame.contentWindow.focus();
             frame.contentWindow.print();
-        } catch (e) {
-            try { win.print(); } catch (_) { /* nothing else we can do */ }
+        } catch {
+            try { win.print(); } catch { /* nothing else we can do */ }
         }
     });
     dlBtn.addEventListener('click', () => {

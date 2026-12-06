@@ -54,6 +54,9 @@ describe('defaultPresbyteries directory refresh', () => {
     expect(bulacan.officers.length).toBeGreaterThanOrEqual(4);
     expect(bulacan.churches.length).toBeGreaterThanOrEqual(8);
     const names = bulacan.churches.map((c) => c.name);
-    expect(names).toContain('Living Stone Presbyterian Church');
+    expect(names).toContain('Catulinan Presbyterian Church');
+    // Removed from Bulacan on the client's correction (b1a607a); the NCRP-SM
+    // church with a similar name is a different congregation and stays.
+    expect(names).not.toContain('Living Stone Presbyterian Church');
   });
 });
