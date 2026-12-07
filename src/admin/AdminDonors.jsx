@@ -87,8 +87,8 @@ export default function AdminDonors() {
     // Normalized rows. Lifetime aggregates when no range; re-computed from donations within range.
     const baseRows = useMemo(() => {
         if (!rangeActive) {
-            return donors.map((d) => ({
-                key: d.id || (d.email || d.donor_email || d.donorName || Math.random()),
+            return donors.map((d, i) => ({
+                key: d.id || (d.email || d.donor_email || d.donorName || `donor-${i}`),
                 name: d.name || d.donor_name || d.donorName || 'Anonymous',
                 email: d.email || d.donor_email || d.donorEmail || '',
                 count: Number(d.donationCount || d.donation_count || d.count || 0),

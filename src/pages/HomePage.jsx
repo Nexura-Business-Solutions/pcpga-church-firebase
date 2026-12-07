@@ -301,12 +301,15 @@ export default function HomePage() {
       const bi = REGION_ORDER.indexOf(b);
       return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
     });
-    let running = 0;
+    // Continuous numbering across regions: each region starts after the
+    // presbyteries of the regions before it.
+    const offsets = orderedRegions.map((_, ri) =>
+      orderedRegions.slice(0, ri).reduce((n, r) => n + groups[r].length, 0));
     return orderedRegions.map((region, ri) => {
-      const items = groups[region].map((item) => {
-        running += 1;
-        return { ...item, _roman: toLowerRoman(running) };
-      });
+      const items = groups[region].map((item, ii) => ({
+        ...item,
+        _roman: toLowerRoman(offsets[ri] + ii + 1),
+      }));
       const label = REGION_LABEL[region] || { title: region, emTitle: '' };
       return {
         region,
